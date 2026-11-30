@@ -1,0 +1,49 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "运行当前文件（不烧录）",
+            "type": "shell",
+            "command": "python -m mpremote run ${file}",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            }
+        },
+        {
+            "label": "上传当前文件为 main.py（开机自动运行）",
+            "type": "shell",
+            "command": "python -m mpremote fs cp ${file} :main.py + reset",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            }
+        },
+        {
+            "label": "打开 REPL 交互终端",
+            "type": "shell",
+            "command": "python -m mpremote repl",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            }
+        },
+        {
+            "label": "停止板上程序（复位）",
+            "type": "shell",
+            "command": "python -m mpremote reset",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            }
+        }
+    ]
+}
